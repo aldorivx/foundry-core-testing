@@ -61,6 +61,14 @@ contract TestProtocolToken is Test {
 
         assertEq(token.balanceOf(alice), 60 ether);
         assertEq(token.balanceOf(bob), 40 ether);
+    }
 
+    function test_UserCanBurnOwnTokens() public {
+        token.transfer(alice, 100 ether);
+        vm.prank(alice);
+        token.burn(30 ether);
+
+        assertEq(token.balanceOf(alice), 70 ether);
+        assertEq(token.totalSupply(), INITIAL_SUPPLY - 30 ether);
     }
 }
