@@ -74,4 +74,16 @@ contract Web3DeveloperNFTTest is Test {
         assertEq(address(nft).balance, 0);
         assertEq(nft.owner().balance, 0.05 ether);
     }
+
+    function test_TokenURIReturnCorrectBaseURI() public {
+        vm.prank(alice);
+        nft.mintNFT{value: 0.05 ether}();
+
+        assertEq(nft.tokenURI(0), "ipfs://QmWeb3DeveloperCertificatesMetadata/");
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IERC721Errors.ERC721NonexistentToken.selector, 55)
+        );
+        nft.tokenURI(55);
+    }
 }

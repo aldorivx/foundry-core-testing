@@ -40,4 +40,9 @@ contract Web3DeveloperNFT is ERC721, Ownable {
     function totalSupply() external view returns (uint256) {
         return s_tokenCounter;
     }
+
+    function tokenURI(uint256 _tokenId) public view override returns(string memory) {
+        _requireOwned(_tokenId);
+        return "ipfs://QmWeb3DeveloperCertificatesMetadata/";
+    }
 }
