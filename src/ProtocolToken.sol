@@ -9,25 +9,24 @@ error ExceedsMaxSupply(uint256 attemptedTotal, uint256 maxSupply);
 contract ProtocolToken is ERC20, Ownable {
     uint256 public immutable maxSupply;
 
-    constructor(
-        string memory _name,
-        string memory _symbol,
-        uint256 _maxSupply,
-        uint256 _initialSupply    
-    ) ERC20(_name, _symbol) Ownable(msg.sender) {
+    constructor(string memory _name, string memory _symbol, uint256 _maxSupply, uint256 _initialSupply)
+        ERC20(_name, _symbol)
+        Ownable(msg.sender)
+    {
         maxSupply = _maxSupply;
-        if(_initialSupply > _maxSupply) {
+        if (_initialSupply > _maxSupply) {
             revert ExceedsMaxSupply(_initialSupply, _maxSupply);
         }
         _mint(msg.sender, _initialSupply);
     }
 
     function mint(address _to, uint256 _amount) external onlyOwner {
-        if(totalSupply() + _amount > maxSupply) {
+        if (totalSupply() + _amount > maxSupply) {
             revert ExceedsMaxSupply(totalSupply() + _amount, maxSupply);
         }
         _mint(_to, _amount);
     }
+
     function burn(uint256 _amount) external {
         _burn(msg.sender, _amount);
     }

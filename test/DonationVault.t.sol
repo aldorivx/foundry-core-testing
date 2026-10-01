@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import {Test} from "forge-std/Test.sol";
 import {DonationVault, DonationTooLow, UnauthorizeCaller} from "../src/DonationVault.sol";
 
-contract TestDonationVault is Test {
+contract DonationVaultTest is Test {
     DonationVault public vault;
     address public owner;
     address public alice = makeAddr("alice");
@@ -30,9 +30,7 @@ contract TestDonationVault is Test {
 
     function test_RevertWhen_DonationBellowMinimum() public {
         vm.prank(alice);
-        vm.expectRevert(
-            abi.encodeWithSelector(DonationTooLow.selector, 0.005 ether, 0.01 ether)
-        );
+        vm.expectRevert(abi.encodeWithSelector(DonationTooLow.selector, 0.005 ether, 0.01 ether));
         vault.donate{value: 0.005 ether}();
     }
 

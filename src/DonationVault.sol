@@ -20,21 +20,20 @@ contract DonationVault {
     }
 
     function donate() external payable {
-        if(msg.value < MINIMUM_DONATION) revert DonationTooLow(msg.value, MINIMUM_DONATION);
+        if (msg.value < MINIMUM_DONATION) revert DonationTooLow(msg.value, MINIMUM_DONATION);
 
         donorBalances[msg.sender] += msg.value;
-        totalDonations += msg.value; 
+        totalDonations += msg.value;
     }
 
     function withdraw() external onlyOwner {
         uint256 contractBalance = address(this).balance;
-        (bool success, ) = payable(owner).call{value: contractBalance}("");
-        if(!success) revert TransferFailed();
+        (bool success,) = payable(owner).call{value: contractBalance}("");
+        if (!success) revert TransferFailed();
     }
 
-    modifier onlyOwner {
-        if(msg.sender != owner) revert UnauthorizeCaller();
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert UnauthorizeCaller();
         _;
     }
-
 }

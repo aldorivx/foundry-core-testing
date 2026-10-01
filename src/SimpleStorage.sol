@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 contract SimpleStorage {
     event NumberStored(uint256 indexed newNumber, address indexed sender);
-    
+
     uint256 public favoriteNumber;
     address public immutable owner;
 

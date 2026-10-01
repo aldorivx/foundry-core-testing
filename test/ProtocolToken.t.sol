@@ -5,7 +5,7 @@ import {Test, console} from "forge-std/Test.sol";
 import {ProtocolToken, ExceedsMaxSupply} from "../src/ProtocolToken.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
-contract TestProtocolToken is Test {
+contract ProtocolTokenTest is Test {
     ProtocolToken public token;
     address public deployer = address(this);
     address public alice = makeAddr("alice");
@@ -23,7 +23,7 @@ contract TestProtocolToken is Test {
         assertEq(token.symbol(), "PROT");
         assertEq(token.decimals(), 18);
         assertEq(token.totalSupply(), INITIAL_SUPPLY);
-        assertEq(token.balanceOf(deployer),INITIAL_SUPPLY);
+        assertEq(token.balanceOf(deployer), INITIAL_SUPPLY);
         assertEq(token.maxSupply(), MAX_SUPPLY);
     }
 
@@ -37,18 +37,14 @@ contract TestProtocolToken is Test {
 
     function test_RevertWhen_NonOwnerMints() public {
         vm.prank(alice);
-        vm.expectRevert(
-            abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice)
-        );
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
         token.mint(alice, 100 ether);
     }
 
     function test_RevertWhen_MintExceedsCap() public {
         uint256 excessiveAmount = MAX_SUPPLY - INITIAL_SUPPLY + 1;
 
-        vm.expectRevert(
-            abi.encodeWithSelector(ExceedsMaxSupply.selector, INITIAL_SUPPLY + excessiveAmount, MAX_SUPPLY)
-        );
+        vm.expectRevert(abi.encodeWithSelector(ExceedsMaxSupply.selector, INITIAL_SUPPLY + excessiveAmount, MAX_SUPPLY));
         token.mint(alice, excessiveAmount);
     }
 
