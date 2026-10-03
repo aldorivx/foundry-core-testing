@@ -67,4 +67,11 @@ contract ProtocolTokenTest is Test {
         assertEq(token.balanceOf(alice), 70 ether);
         assertEq(token.totalSupply(), INITIAL_SUPPLY - 30 ether);
     }
+
+    function testFuzz_TransferMaintainsTotalSupply(uint256 transferAmount) public {
+        transferAmount = bound(transferAmount, 1 wei, 1000 ether);
+
+        token.transfer(alice, transferAmount);
+        assertEq(token.balanceOf(deployer) + token.balanceOf(alice), 1_000 ether);
+    }
 }
