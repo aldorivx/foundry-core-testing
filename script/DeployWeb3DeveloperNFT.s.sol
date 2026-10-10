@@ -13,7 +13,7 @@ contract DeployWeb3DeveloperNFT is Script {
         
         vm.stopBroadcast();
 
-    console.log("Successfully deployed Web3DeveloperNFT contract at:", address(nft));
+    console.log("Successfully deployed Web3DeveloperNFT contract at => ", address(nft));
     return nft;
     }
 }
